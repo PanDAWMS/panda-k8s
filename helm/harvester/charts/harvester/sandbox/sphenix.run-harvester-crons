@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# gererate fake VOMS proxy
+# generate fake VOMS proxy
 while true; do voms-proxy-fake -rfc -voms sphenix -out /data/harvester/sphenix.proxy -hours 96 \
    -cert=/data/harvester/usercert.pem -key=/data/harvester/userkey.pem \
    -hostcert /opt/harvester/etc/auth/hcvoms.sdcc.bnl.gov.crt \
