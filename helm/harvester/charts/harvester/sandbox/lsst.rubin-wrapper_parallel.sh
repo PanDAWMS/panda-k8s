@@ -138,7 +138,7 @@ def run_subprocess(command):
 def run_parallel_subprocesses(num_processes, command):
     process_id = 0
     time_begin = time.time()
-    print("run_multicore_pilots beging at %s" % time_begin)
+    print("run_multicore_pilots beginning at %s" % time_begin)
     time_report = time.time()
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=num_processes) as executor:
