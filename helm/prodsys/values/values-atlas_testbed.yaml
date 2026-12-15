@@ -59,7 +59,26 @@ main:
     clientID: atlas-prodtask
     existingSecret: panda-secrets-prodsys-oidc
 
+  # This cluster has no OpenShift Route controller, only ingress-nginx -
+  # route.enabled would render a Route object nothing ever reads (no
+  # traffic, no DNS/TLS failure, it would just silently do nothing). Use the
+  # same ssl-passthrough Ingress pandaserver-tb.cern.ch already uses instead,
+  # so Apache inside the pod keeps terminating TLS itself with the real host
+  # cert, same as the Route was meant to do.
   ingress:
-    enabled: false
-  route:
     enabled: true
+    annotations:
+      nginx.ingress.kubernetes.io/ssl-passthrough: "true"
+    hosts:
+      - domain: cern.ch
+        hostOverride: prodtask-tb.cern.ch
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: default
+        hosts:
+          - domain: cern.ch
+            hostOverride: prodtask-tb.cern.ch
+  route:
+    enabled: false
