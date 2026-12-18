@@ -3,6 +3,11 @@ kind: Application
 metadata:
   name: panda-prodsys
   namespace: argocd
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: prodsys=ghcr.io/pandawms/panda-bigmon-atlas:latest
+    argocd-image-updater.argoproj.io/prodsys.update-strategy: digest
+    argocd-image-updater.argoproj.io/prodsys.helm.image-name: main.image.repository
+    argocd-image-updater.argoproj.io/prodsys.helm.image-tag: main.image.tag
 spec:
   project: default
   source:
@@ -15,7 +20,10 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: default
-  # Manual sync until the testbed operator has installed the secrets.
+  # Chart/values changes still go through a PR + manual sync - only image
+  # updates (tracked via argocd-image-updater, see prodsys-image-updater.yaml)
+  # deploy automatically. Image builds themselves stay manually triggered in
+  # panda-bigmon-atlas, so this only ever picks up a build someone chose to run.
   syncPolicy:
     syncOptions:
       - ServerSideApply=true
